@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-summarizer"
+version = "0.1.0"
+description = "Extractive document summarization with TextRank (PageRank over a sentence-similarity graph) and a TF-IDF centroid baseline. CLI + FastAPI service + Dockerfile."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sarthak Jain" }]
+keywords = ["summarization", "textrank", "extractive", "nlp", "fastapi"]
+dependencies = [
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.27"]
+
+[project.scripts]
+summarizer = "summarizer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["summarizer*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.setuptools.package-data]
+"summarizer.data" = ["*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
